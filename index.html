@@ -11,22 +11,36 @@
 <meta name="apple-mobile-web-app-title" content="PrizePicker">
 <style>
 :root{
-  --bg:#eef0f4; --panel:#ffffff; --fg:#1b2230; --muted:#667085; --line:#d5dae3; --soft:#f5f6f9;
-  --accent:#2d6ae6; --accent-fg:#fff;
+  --bg:#f7efd6; --panel:#fffbef; --fg:#2a2616; --muted:#7a7358; --line:#e2d5a6; --soft:#f4ead0;
+  --accent:#4f86c9; --accent-fg:#fff; --accc:79,134,201;
   --main:#dc4b3e; --main-fg:#fff; --bonus:#12151a; --bonus-fg:#fff;
-  --grid:#9fb4dd; --sep:#e0221b; --hl:rgba(255,196,0,.30); --pin:#f8f29a; --na:#dfe3ea;
-  --bonus-zone:rgba(60,90,200,.07); --bar-count:#6a1010; --bar-gap:#1c7d2d; --red-text:#d11a1a;
-  --pick:rgba(45,106,230,.13); --hot:#d94a3b; --cold:#2d6ae6; --head:#f0f2f7;
+  --grid:#d8cb9c; --sep:#e0221b; --hl:rgba(255,196,0,.30); --pin:#f6e8a0; --na:#ece2c0;
+  --bonus-zone:rgba(122,170,222,.16); --bar-count:#6a1010; --bar-gap:#1c7d2d; --red-text:#d11a1a;
+  --pick:rgba(122,170,222,.22); --hot:#d94a3b; --cold:#4f86c9; --head:#f1e6c2; --hotc:220,75,62; --coldc:79,134,201;
+  --s0:#d98c6a; --s1:#3f7fd0; --s2:#6b7280; --s3:#1f9d55;
   --font:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0e1014; --panel:#171a20; --fg:#e7eaf0; --muted:#97a1b3; --line:#2b313c; --soft:#1d2129;
-    --accent:#5b93ff; --main:#e2574a; --bonus:#f1f2f4; --bonus-fg:#111;
-    --grid:#2d3b5c; --sep:#ff4b43; --hl:rgba(255,205,40,.22); --pin:#4b4820; --na:#252a33;
-    --bonus-zone:rgba(110,140,255,.08); --bar-count:#cf4a40; --bar-gap:#3fbf55; --red-text:#ff6e65;
-    --pick:rgba(91,147,255,.2); --head:#1d2129;
+  :root:not([data-theme="light"]){
+  --bg:#000; --panel:#0b0d11; --fg:#e8edf5; --muted:#8e99ab; --line:#232a35; --soft:#12161c;
+  --accent:#8cc4ff; --accent-fg:#06121f; --accc:140,196,255;
+  --main:#e2574a; --bonus:#f1f2f4; --bonus-fg:#111;
+  --grid:#1d3150; --sep:#ff4b43; --hl:rgba(255,205,40,.22); --pin:#4b4820; --na:#14171c;
+  --bonus-zone:rgba(140,196,255,.08); --bar-count:#cf4a40; --bar-gap:#3fbf55; --red-text:#ff6e65;
+  --pick:rgba(140,196,255,.2); --hot:#e2574a; --cold:#8cc4ff; --head:#12161c; --hotc:226,87,74; --coldc:140,196,255;
+  --s0:#f2bfa0; --s1:#6fb0ff; --s2:#cfd4dc; --s3:#3fcf7a;
   }
+}
+:root[data-theme="dark"]{
+  --bg:#000; --panel:#0b0d11; --fg:#e8edf5; --muted:#8e99ab; --line:#232a35; --soft:#12161c;
+  --accent:#8cc4ff; --accent-fg:#06121f; --accc:140,196,255;
+  --main:#e2574a; --bonus:#f1f2f4; --bonus-fg:#111;
+  --grid:#1d3150; --sep:#ff4b43; --hl:rgba(255,205,40,.22); --pin:#4b4820; --na:#14171c;
+  --bonus-zone:rgba(140,196,255,.08); --bar-count:#cf4a40; --bar-gap:#3fbf55; --red-text:#ff6e65;
+  --pick:rgba(140,196,255,.2); --hot:#e2574a; --cold:#8cc4ff; --head:#12161c; --hotc:226,87,74; --coldc:140,196,255;
+  --s0:#f2bfa0; --s1:#6fb0ff; --s2:#cfd4dc; --s3:#3fcf7a;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -127,13 +141,14 @@ h3{font-size:14px;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;margin:6px 0 14px}
 .num{position:relative;border:1px solid var(--line);background:var(--panel);border-radius:6px;height:38px;font-weight:600;font-variant-numeric:tabular-nums;padding:0}
 .num:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.num.sel{background:var(--sc,var(--accent));color:#fff;border-color:var(--sc,var(--accent))}
+.num{--sc:var(--s0)}
+.num.sel{border-color:var(--sc);box-shadow:inset 0 0 0 2px var(--sc),0 0 7px 1px color-mix(in srgb,var(--sc) 55%,transparent);font-weight:800;z-index:1}
 .num .dot{position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%}
 #setSeg button{color:var(--sc);font-weight:700;min-width:36px}
-#setSeg button.on{background:var(--sc);color:#fff}
+#setSeg button.on{background:transparent;box-shadow:inset 0 0 0 2px var(--sc)}
 .srow{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px;border:1px solid transparent;cursor:pointer;flex-wrap:wrap}
 .srow.act{border-color:var(--line);background:var(--panel)}
-.srow .sl{flex:none;width:22px;height:22px;border-radius:5px;color:#fff;text-align:center;line-height:22px;font-size:13px}
+.srow .sl{flex:none;width:22px;height:22px;border-radius:5px;border:2px solid var(--sc);color:var(--sc);text-align:center;line-height:18px;font-size:13px;box-sizing:border-box}
 .srow .sb{flex:1;min-width:140px}
 .srow .sbtn{display:inline-flex;gap:4px}
 .num.must::after{content:"★";position:absolute;top:0;right:3px;font-size:10px;color:#1a9b3a}
@@ -184,6 +199,18 @@ tr:hover td{background:var(--hl)}
   max-width:92vw;display:none;font-size:13.5px;white-space:pre-line;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 
 /* add-draw dialog */
+.pm-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px;margin-top:10px;-webkit-overflow-scrolling:touch}
+table.pm{border-collapse:separate;border-spacing:0;font-size:11px;font-variant-numeric:tabular-nums}
+table.pm th,table.pm td{width:27px;min-width:27px;height:25px;text-align:center;padding:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer}
+table.pm thead th{position:sticky;top:0;background:var(--head);color:var(--accent);z-index:2;font-weight:700}
+table.pm tbody th{position:sticky;left:0;background:var(--head);color:var(--accent);z-index:1;font-weight:700}
+table.pm th.c{left:0;z-index:3}
+table.pm td.d{background:var(--soft);color:var(--muted);font-weight:700;cursor:default}
+table.pm th.f{outline:2px solid var(--s0);outline-offset:-2px}
+table.pm td.f{box-shadow:inset 0 0 0 1px var(--s0)}
+.pmseg{display:inline-flex;align-items:center;gap:2px}.pmseg .lbl{padding:0 8px}
+#p-pairs h4{margin:12px 0 6px;font-size:13px}
+
 #addBox .pv{border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 0;font-size:12px;background:var(--bg)}
 #addBox .pv div{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0}
 #addBox .pv b{min-width:150px;font-weight:600;color:var(--muted)}
@@ -202,8 +229,8 @@ tr:hover td{background:var(--hl)}
 #addBox label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
 #addBox input[type=date],#addBox input[type=text],#addBox select{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:5px 8px;color:var(--fg);min-width:130px}
 #addBox .ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;margin:6px 0 12px}
-#addBox .ng .num.sel.mm{--sc:var(--main)}
-#addBox .ng .num.sel.bb{--sc:#000}
+#addBox .ng .num.mm{--sc:var(--s0)}
+#addBox .ng .num.bb{--sc:var(--s1)}
 #addBox .ng .num.dis{opacity:.35}
 #addBox .cnt{font-weight:700;margin-top:6px}
 #addBox .cnt.ok{color:#1a9b3a}
@@ -217,6 +244,7 @@ tr:hover td{background:var(--hl)}
     <h1 id="ttl"></h1>
     <div class="games" id="games"></div>
     <div class="spacer"></div>
+    <button class="btn" id="btnTheme"></button>
     <button class="btn" id="btnLang"></button>
     <button class="btn primary" id="btnUpdate"></button>
     <button class="btn" id="btnAdd"></button>
@@ -296,7 +324,7 @@ const I18N = {
   all:'全部', perN:'期', custom:'自訂期數', zoom:'格仔大細', fit:'適應寬度',
   incBonus:'統計包含特別號', lm:'主號', lb:'特別號', ln:'當時未有', lp:'標記行',
   cnt:'開出次數', gapNow:'距今未開', gapMax:'最大遺漏', pickRow:'選號',
-  tabPick:'選號區', tabNums:'號碼統計', tabDist:'整體分佈', tabPairs:'配對',
+  tabPick:'選號區', tabNums:'號碼統計', tabDist:'整體分佈', tabPairs:'號碼配搭',
   modePick:'揀號', modeMust:'必選', modeExcl:'排除', heat:'顯示冷熱',
   selected:'已揀', none:'未揀', combos:'共可組成 {c} 注', needMore:'仲差 {n} 個先夠一注', rule:'規則：主號 {k} 個',
   ruleB:'，{b} {kb} 個', clearPick:'清除選號', saveTicket:'儲存做一注', noPickSave:'未揀號碼，唔可以儲存',
@@ -320,6 +348,8 @@ const I18N = {
   updNew:'{g}：新增 {n} 期（最新 {d}）', updSame:'{g}：已經係最新', updFail:'{g}：未能更新（{e}）',
   addBtn:'新增(Admin)', addTitle:'手動新增一期開獎', addGame:'遊戲', addDate:'開獎日期', addDraw:'期數（可留空）', addMain:'主號', addBonus:'特別號', addSel:'已選', addForce:'覆蓋已有同日資料（只用於更正）', addSubmit:'提交到 GitHub', addCancel:'取消', addHint:'撳「提交」後會開 GitHub 嘅新 Issue 頁（內容已填好），再撳「Submit new issue」。約 1–2 分鐘後完成，之後撳「更新資料」就見到。只有 repo 擁有者提交先會被接受。', noRepo:'未能知道 GitHub repo。請先設定網站網址（https://用戶名.github.io/repo名/）',
   addRecent:'最近三期（對照用）', addWarnDay:'星期{d}通常冇攪珠。如果係特別攪珠日，請剔選下面「特別攪珠日」。', addSpecial:'特別攪珠日', addWarnDup:'呢組號碼同 {d} 嗰期一模一樣，好可能係重複輸入。', addWarnClash:'{d} 已經有唔同號碼嘅記錄，提交會覆蓋佢。', addWarnSeq:'期數 {a} 唔係上一期嘅下一期（應該係 {b}）。', addWarnUsed:'期數 {a} 已經被 {d} 使用。', addConfirm:'我已核對清楚，仍然提交', addDelTitle:'刪除一期（輸入錯誤）', addDelSubmit:'提交刪除', addDelAsk:'確定要提交刪除 {d} 呢一期？', todayTip:'今日推介',
+  rndRo:'用 random.org 選一注（填入選號）', roKey:'random.org key', roAsk:'請輸入 random.org API key（只儲存喺呢部裝置嘅瀏覽器，唔會上傳）。留空再按確定 = 刪除已存 key。', roHave:'已儲存 key，尾四位', roSaved:'已儲存 random.org key', roRemoved:'已刪除 random.org key', roWait:'向 random.org 攞緊隨機數…', roDone:'來源：random.org　今日尚餘 {bits} bits／{req} 次請求', roFail:'random.org 失敗：{e}\n\n改用瀏覽器隨機選一注？', errCondRo:'試咗 {n} 次都冇組合符合條件，放寬啲再試',
+  themeauto:'自動', themelight:'淺色', themedark:'深色', pmTitle:'號碼配搭（兩個號碼喺同一期一齊開出嘅次數，主號）', pmHint:'撳格仔將兩個號碼加入選號；撳號碼可睇佢最常配搭嘅號碼', pmRange:'範圍', pmLast:'最近 {n} 期', pmTop:'最常配搭', pmWith:'同 {n} 最常一齊開出', pmAll:'全部',
   lastDraw:'最新一期', siteAt:'網站資料更新於', importedAt:'資料匯入於', noRemote:'未設定網站網址，未能讀取網上資料',
   imported:'已匯入 {g}：{n} 期（{a} 至 {b}）', unknown:'認唔出 {f} 係邊款遊戲，已略過', noRows:'{f} 入面冇有效資料', storeFail:'呢個瀏覽器唔支援儲存，今次資料只會留喺記憶體',
   notice:'提示：每期開獎都係獨立隨機事件，分佈圖、冷熱號同統計都唔可以預測下一期結果，只係方便睇歷史同揀號。',
@@ -333,7 +363,7 @@ const I18N = {
   all:'All', perN:'draws', custom:'Custom', zoom:'Cell size', fit:'Fit width',
   incBonus:'Include bonus in stats', lm:'Main', lb:'Bonus', ln:'Not in play', lp:'Marked row',
   cnt:'Times drawn', gapNow:'Draws since', gapMax:'Longest gap', pickRow:'Pick',
-  tabPick:'Picker', tabNums:'Number stats', tabDist:'Overall', tabPairs:'Pairs',
+  tabPick:'Picker', tabNums:'Number stats', tabDist:'Overall', tabPairs:'Pair Match',
   modePick:'Pick', modeMust:'Must', modeExcl:'Exclude', heat:'Show hot/cold',
   selected:'Picked', none:'none', combos:'{c} lines possible', needMore:'{n} more for one line', rule:'Rule: {k} main numbers',
   ruleB:', {kb} × {b}', clearPick:'Clear picks', saveTicket:'Save as a line', noPickSave:'Nothing picked yet',
@@ -357,6 +387,8 @@ const I18N = {
   updNew:'{g}: {n} new draws (latest {d})', updSame:'{g}: already up to date', updFail:'{g}: could not update ({e})',
   addBtn:'Add (Admin)', addTitle:'Add one draw by hand', addGame:'Game', addDate:'Draw date', addDraw:'Draw no. (optional)', addMain:'Main', addBonus:'Bonus', addSel:'Selected', addForce:'Overwrite an existing draw on that date (corrections only)', addSubmit:'Submit to GitHub', addCancel:'Cancel', addHint:'This opens a pre-filled GitHub issue; press "Submit new issue". It is processed in 1–2 minutes, then press "Update data". Only the repo owner\'s submissions are accepted.', noRepo:'Cannot tell the GitHub repo. Set the site address first (https://user.github.io/repo/)',
   addRecent:'Last three draws (to compare)', addWarnDay:'{d} is not a regular draw day. If this really was a special draw, tick "Special draw day" below.', addSpecial:'Special draw day', addWarnDup:'These exact numbers were drawn on {d}, so this is probably a duplicate entry.', addWarnClash:'{d} already has different numbers; submitting will overwrite them.', addWarnSeq:'Draw no. {a} does not follow the previous draw (expected {b}).', addWarnUsed:'Draw no. {a} is already used by {d}.', addConfirm:'I have checked, submit anyway', addDelTitle:'Delete a draw (entered by mistake)', addDelSubmit:'Submit deletion', addDelAsk:'Submit deletion of the draw on {d}?', todayTip:'Suggested today',
+  rndRo:'Quick pick one with random.org (fill picker)', roKey:'random.org key', roAsk:'Enter your random.org API key (stored only in this browser, never uploaded). Leave empty and press OK to remove the saved key.', roHave:'key saved, last 4', roSaved:'random.org key saved', roRemoved:'random.org key removed', roWait:'Getting random numbers from random.org…', roDone:'Source: random.org   left today: {bits} bits / {req} requests', roFail:'random.org failed: {e}\n\nUse the browser random instead?', errCondRo:'No combination met the conditions in {n} tries. Loosen them and retry.',
+  themeauto:'Auto', themelight:'Light', themedark:'Dark', pmTitle:'Pair Match: how often two numbers are drawn in the same draw (main numbers)', pmHint:'Tap a cell to add both numbers to your picks; tap a number to see its most frequent partners', pmRange:'Range', pmLast:'Last {n} draws', pmTop:'Top pairs', pmWith:'Most often drawn with {n}', pmAll:'All',
   lastDraw:'Latest draw', siteAt:'site data updated', importedAt:'data imported', noRemote:'No site address set, cannot read online data',
   imported:'Imported {g}: {n} draws ({a} to {b})', unknown:'Could not tell which game {f} is, skipped', noRows:'No valid rows in {f}', storeFail:'This browser cannot store data; it will only be kept in memory this time',
   notice:'Note: every draw is an independent random event. Charts, hot/cold numbers and stats cannot predict the next draw; they only help you browse history and pick.',
@@ -383,7 +415,7 @@ function mkPick(){ return {sets:[0,1,2,3].map(()=>({m:new Set(),b:new Set()})),a
 function P(){ return S.pick[S.game] ||= mkPick(); }
 function lsGet(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-function saveSettings(){ lsSet('dc.settings',{lang:S.lang,game:S.game,period:S.period,cell:S.cell,incBonus:S.incBonus,tab:S.tab,heat:S.heat,rnd:S.rnd}); }
+function saveSettings(){ lsSet('dc.settings',{lang:S.lang,game:S.game,period:S.period,cell:S.cell,incBonus:S.incBonus,tab:S.tab,heat:S.heat,theme:S.theme,pairN:S.pairN,rnd:S.rnd}); }
 function saveTickets(){ lsSet('dc.tickets',S.tickets); }
 function toast(msg,ms=3800){ const el=$('#toast'); el.textContent=msg; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display='none',ms); }
 function weekday(d){ const w=new Date(d+'T00:00:00Z').getUTCDay(); const x=I18N[S.lang]; return x.wdp+x.wd[w]; }
@@ -804,11 +836,19 @@ function metrics(){
   M.pct=p=>M.sorted[Math.min(M.N-1,Math.max(0,Math.floor(p*(M.N-1))))];
   return V.metrics=M;
 }
-function pairsStats(){
-  if(V.pairs) return V.pairs;
-  const map=new Map();
-  for(const r of V.rows){ const m=r.m; for(let i=0;i<m.length;i++) for(let j=i+1;j<m.length;j++){ const k=m[i]*1000+m[j]; map.set(k,(map.get(k)||0)+1); } }
-  return V.pairs=[...map.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,30).map(([k,c])=>({a:Math.floor(k/1000),b:k%1000,c}));
+/* pair matrix over the last n draws (main numbers only) */
+function pairMatrix(n){
+  const rows=V?(n==='all'?V.all:V.all.slice(-Math.max(1,+n||250))):[];
+  const max=rows.length?Math.max(...rows.map(r=>r.mx)):0, cnt=[];
+  for(let i=0;i<=max;i++) cnt.push(new Array(max+1).fill(0));
+  let top=0;
+  for(const r of rows){ const m=r.m; for(let i=0;i<m.length;i++){ cnt[m[i]][m[i]]++; for(let j=i+1;j<m.length;j++){ const x=++cnt[m[i]][m[j]]; cnt[m[j]][m[i]]=x; if(x>top) top=x; } } }
+  return {cnt,max,top,N:rows.length};
+}
+function pairsStats(n){
+  const M=pairMatrix(n||S.pairN||250), out=[];
+  for(let a=1;a<=M.max;a++) for(let b=a+1;b<=M.max;b++) if(M.cnt[a][b]) out.push({a,b,c:M.cnt[a][b]});
+  return out.sort((x,y)=>y.c-x.c||x.a-y.a||x.b-y.b).slice(0,30);
 }
 
 /* =====================================================================
@@ -816,7 +856,8 @@ function pairsStats(){
    ===================================================================== */
 const HEAD_H=30, LABEL_W=108, PR=24, OVER=260;
 const FOOT={cnt:88,gap:98,max:58,pad:10}; FOOT.picks=PR*4; FOOT.total=FOOT.picks+FOOT.cnt+FOOT.gap+FOOT.max+FOOT.pad;
-const SETS=['A','B','C','D'], SET_COL=['#2d6ae6','#16a34a','#e08a00','#a24bd8'];
+const SETS=['A','B','C','D'], SET_COL=['#d98c6a','#3f7fd0','#6b7280','#1f9d55'];
+function syncSetCols(){ for(let k=0;k<4;k++) SET_COL[k]=cssVar('--s'+k)||SET_COL[k]; }
 let BL=[];
 let raf=0;
 function needDraw(){ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; drawAll(); }); }
@@ -930,8 +971,8 @@ function drawBlock(B,C){
       for(let n=1;n<=max;n++){
         const x=X(n), on=set.has(n);
         if(n>cm){ ctx.fillStyle=C.na; ctx.fillRect(x+1,y+1,cw-1,PR-1); continue; }
-        if(on){ ctx.fillStyle=SET_COL[k]; ctx.fillRect(x+1,y+1,cw-1,PR-1); }
-        ctx.font=(on?'700 ':'500 ')+fs+'px '+font; ctx.fillStyle=on?'#fff':SET_COL[k]; ctx.globalAlpha=on?1:.6;
+        if(on){ ctx.strokeStyle=SET_COL[k]; ctx.lineWidth=2; ctx.strokeRect(x+2,y+2,cw-3,PR-3); }
+        ctx.font=(on?'800 ':'500 ')+fs+'px '+font; ctx.fillStyle=on?C.fg:SET_COL[k]; ctx.globalAlpha=on?1:.6;
         ctx.fillText(n,x+cw/2,y+PR/2+.5); ctx.globalAlpha=1;
       }
     }
@@ -983,8 +1024,8 @@ function drawBlock(B,C){
     for(let k=0;k<4;k++){
       const y=fb+k*PR;
       if(PK.active===k){ ctx.globalAlpha=.16; ctx.fillStyle=SET_COL[k]; ctx.fillRect(0,y,LABEL_W,PR); ctx.globalAlpha=1; }
-      ctx.fillStyle=SET_COL[k]; ctx.fillRect(8,y+PR/2-8,16,16);
-      ctx.fillStyle='#fff'; ctx.font='700 11px '+font; ctx.textAlign='center'; ctx.fillText(SETS[k],16,y+PR/2+.5);
+      ctx.strokeStyle=SET_COL[k]; ctx.lineWidth=2; ctx.strokeRect(9,y+PR/2-7,14,14);
+      ctx.fillStyle=SET_COL[k]; ctx.font='700 11px '+font; ctx.textAlign='center'; ctx.fillText(SETS[k],16,y+PR/2+.5);
       ctx.textAlign='left'; ctx.fillStyle=C.fg; ctx.font=(PK.active===k?'700 ':'500 ')+'12.5px '+font; ctx.fillText(T('pickRow'),30,y+PR/2+.5);
     }
     ctx.fillStyle=C.fg; ctx.font='600 13px '+font;
@@ -1002,9 +1043,9 @@ function drawBlock(B,C){
   ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='600 '+fs+'px '+font;
   for(let n=1;n<=max;n++){
     const x=X(n), on=aset.has(n);
-    if(on){ ctx.fillStyle=SET_COL[act]; ctx.fillRect(x+1,hy+3,cw-1,HEAD_H-6); }
+    if(on){ ctx.strokeStyle=SET_COL[act]; ctx.lineWidth=2; ctx.strokeRect(x+2,hy+4,cw-3,HEAD_H-8); }
     else if(hlCols.includes(n)){ ctx.fillStyle=C.hl; ctx.fillRect(x+1,hy+3,cw-1,HEAD_H-6); }
-    ctx.fillStyle=on?'#fff':C.accent; ctx.fillText(n,x+cw/2,hy+HEAD_H/2+1);
+    ctx.fillStyle=on?C.fg:C.accent; ctx.fillText(n,x+cw/2,hy+HEAD_H/2+1);
   }
   ctx.restore();
   ctx.strokeStyle=C.grid; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,hy+HEAD_H-.5); ctx.lineTo(cvW,hy+HEAD_H-.5); ctx.moveTo(LABEL_W-.5,hy); ctx.lineTo(LABEL_W-.5,hy+HEAD_H); ctx.stroke();
@@ -1093,7 +1134,12 @@ $('#goPick').addEventListener('click',()=>goTo($('#tabs')));
 $('#goBonus').addEventListener('click',()=>goTo(BL[1]&&BL[1].sec));
 let lastW=0;
 new ResizeObserver(()=>{ const w=$('#charts').clientWidth; if(w!==lastW){ lastW=w; if(V){ layout(); } needDraw(); } }).observe($('#charts'));
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',needDraw);
+function applyTheme(){
+  const t=S.theme||'auto', r=document.documentElement;
+  if(t==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme',t);
+  syncSetCols();
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ applyTheme(); if(V) renderPanels(); needDraw(); });
 
 /* =====================================================================
    Top bar & controls
@@ -1103,6 +1149,7 @@ function renderTop(){
   document.title=T('title');
   $('#ttl').textContent=T('title');
   $('#btnLang').textContent=S.lang==='zh'?'EN':'繁';
+  $('#btnTheme').textContent=({auto:'◐ ',light:'☀ ',dark:'☾ '})[S.theme||'auto']+T('theme'+(S.theme||'auto'));
   $('#btnImport').textContent=T('import'); $('#btnClear').textContent=T('clear');
   $('#games').innerHTML=ORDER.map(id=>{ const g=GAMES[id], d=S.data[id];
     return `<button data-g="${id}" class="${S.game===id?'on':''} ${d?'':'nodata'} ${S.autoGame===id?'today':''}" ${S.autoGame===id?`title="${T('todayTip')}"`:''}>${esc(gname(g))}${d?`<small>${d.rows.length}</small>`:''}</button>`; }).join('');
@@ -1142,6 +1189,7 @@ $('#zoom').addEventListener('input',e=>{ S.cell=+e.target.value; saveSettings();
 $('#btnFit').addEventListener('click',()=>{ S.cell='fit'; saveSettings(); layout(true); renderTop(); needDraw(); });
 $('#incBonus').addEventListener('change',e=>{ S.incBonus=e.target.checked; saveSettings(); renderAll(false); });
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S.tab=b.dataset.t; saveSettings(); renderTop(); renderPanels(); });
+$('#btnTheme').addEventListener('click',()=>{ const o=['auto','light','dark']; S.theme=o[(o.indexOf(S.theme||'auto')+1)%3]; applyTheme(); saveSettings(); renderAll(false); });
 $('#btnLang').addEventListener('click',()=>{ S.lang=S.lang==='zh'?'en':'zh'; saveSettings(); renderAll(false); });
 $('#btnImport').addEventListener('click',()=>$('#file').click());
 $('#btnUpdate').addEventListener('click',()=>updateFromRemote(false));
@@ -1202,6 +1250,7 @@ function renderPicker(){
         </div>
         <div class="err" id="rndErr"></div>
         <div class="btnrow"><button class="btn primary" id="btnRnd1">${T('rndOne')}</button><button class="btn primary" id="btnRnd4">${T('rndFour')}</button></div>
+        <div class="btnrow" style="margin-top:8px"><button class="btn" id="btnRndRo">${T('rndRo')}</button><button class="btn small" id="btnRoKey">${T('roKey')}</button><span class="lbl" id="roNote"></span></div>
         <div class="btnrow" style="margin-top:8px"><input type="number" min="1" max="50" id="oQty" value="${S.rnd.qty}" style="width:62px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel)">
           <button class="btn" id="btnRndN"></button></div>
       </div>
@@ -1225,7 +1274,7 @@ function renderPickGrid(){
     for(let n=1;n<=max;n++){
       const sel=pk.sets[act][pool].has(n);
       let style='--sc:'+SET_COL[act]+';';
-      if(!sel&&S.heat&&st&&n<=st.max&&st.eff[n]>0){ const h2=st.heat[n], a=(Math.abs(h2-.5)*1.1).toFixed(2), c=h2>.5?'rgba(220,75,62,'+a+')':'rgba(45,106,230,'+a+')'; style+='background-image:linear-gradient('+c+','+c+');'; }
+      if(S.heat&&st&&n<=st.max&&st.eff[n]>0){ const h2=st.heat[n], a=(Math.abs(h2-.5)*1.1).toFixed(2), c=h2>.5?'rgba('+cssVar('--hotc')+','+a+')':'rgba('+cssVar('--coldc')+','+a+')'; style+='background-image:linear-gradient('+c+','+c+');'; }
       let dots=''; pk.sets.forEach((s,k)=>{ if(k!==act&&s[pool].has(n)) dots+='<i class="dot" style="background:'+SET_COL[k]+';left:'+(4+k*7)+'px"></i>'; });
       h+=`<button class="num ${sel?'sel':''} ${must.has(n)?'must':''} ${ex.has(n)?'excl':''}" data-p="${pool}" data-n="${n}" style="${style}">${n}${dots}</button>`;
     }
@@ -1238,7 +1287,7 @@ function renderPickGrid(){
   let sm=`<div class="lbl" style="margin-bottom:6px">${T('rule',{k})}${g.pickBonus?T('ruleB',{b:g.bName[S.lang],kb:g.pickBonus}):''}</div>`;
   sm+=pk.sets.map((s,i)=>{
     const ms=sortN(s.m), bs=sortN(s.b);
-    return `<div class="srow ${i===act?'act':''}" data-k="${i}"><b class="sl" style="background:${SET_COL[i]}">${SETS[i]}</b>
+    return `<div class="srow ${i===act?'act':''}" data-k="${i}"><b class="sl" style="--sc:${SET_COL[i]}">${SETS[i]}</b>
       <span class="sb">${ms.length?ms.map(n=>ballH(n)).join(''):'<span class="lbl">'+T('none')+'</span>'}${(!g.same&&bs.length)?' + '+bs.map(n=>ballH(n,1)).join(''):''}</span>
       <span class="sbtn"><button class="btn small" data-sa="clr" data-k="${i}">${T('clr1')}</button><button class="btn small" data-sa="save" data-k="${i}">${T('save1')}</button></span></div>`;
   }).join('');
@@ -1264,6 +1313,8 @@ $('#p-pick').addEventListener('click',e=>{
     else { if(!s.m.size&&!s.b.size) return toast(T('noPickSave')); addTicket({m:sortN(s.m),b:sortN(s.b)}); }
   }
   else if(b.id==='btnClearAll'){ P().sets.forEach(s=>{ s.m.clear(); s.b.clear(); }); renderPickGrid(); needDraw(); }
+  else if(b.id==='btnRndRo'){ rndRo(); }
+  else if(b.id==='btnRoKey'){ roAskKey(); }
   else if(b.id==='btnRnd1'){ const r=randomTicket(); showRndErr(r.err); if(!r.err){ const s=P().sets[P().active]; s.m=new Set(r.m); s.b=new Set(r.b); renderPickGrid(); needDraw(); } }
   else if(b.id==='btnRnd4'){ const pk=P(); for(let k=0;k<4;k++){ const r=randomTicket(); showRndErr(r.err); if(r.err) break; pk.sets[k].m=new Set(r.m); pk.sets[k].b=new Set(r.b); } renderPickGrid(); needDraw(); }
   else if(b.id==='btnRndN'){ const q=Math.max(1,Math.min(50,+S.rnd.qty||1)); for(let i=0;i<q;i++){ const r=randomTicket(); showRndErr(r.err); if(r.err) break; addTicket({m:r.m,b:r.b},true); } saveTickets(); renderTickets(); }
@@ -1287,11 +1338,12 @@ $('#p-pick').addEventListener('input',e=>{ if(e.target.id==='oQty'){ S.rnd.qty=+
 $('#p-pick').addEventListener('pointerover',e=>{ const n=e.target.closest('.num'); if(n&&e.pointerType==='mouse') setExt([{p:n.dataset.p,n:+n.dataset.n}]); });
 $('#p-pick').addEventListener('pointerout',e=>{ const n=e.target.closest('.num'); if(n&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.num'))) setExt([]); });
 function showRndErr(err){ const el=$('#rndErr'); if(!el) return; if(!err){ el.textContent=''; return; }
-  const g=G(); el.textContent=T(err.key,{k:g.pickMain,b:g.bName[S.lang]}); }
+  const g=G(); el.textContent=T(err.key,{k:g.pickMain,b:g.bName[S.lang],n:err.n}); }
 
 /* random picks that follow the game rules */
 function hotCold(st,which){ const out=[]; for(let n=1;n<=st.max;n++) if(st.eff[n]>0&&st.tag[n]===which) out.push(n); return out; }
-function randomTicket(){
+function randomTicket(rngInt,maxTry){
+  rngInt=rngInt||(n=>Math.floor(Math.random()*n));
   const g=G(), p=P(), k=g.pickMain, kb=g.pickBonus, pm=curMax('m'), pb=curMax('b'), o=S.rnd;
   const must=[...p.mm].filter(n=>n<=pm), excl=new Set([...p.xm]);
   if(must.some(n=>excl.has(n))) return {err:{key:'errMustExcl'}};
@@ -1303,9 +1355,9 @@ function randomTicket(){
   if((hotN||coldN)&&!V) return {err:{key:'errNeedData'}};
   const hot=new Set(V?hotCold(V.mainStats,1):[]), cold=new Set(V?hotCold(V.mainStats,-1):[]);
   const low=Math.floor(pm/2), smin=o.smin===''?-Infinity:+o.smin, smax=o.smax===''?Infinity:+o.smax;
-  for(let a=0;a<40000;a++){
+  for(let a=0;a<(maxTry||40000);a++){
     const set=new Set(must);
-    const take=(arr,cnt)=>{ const c=shuffle(arr.filter(n=>!set.has(n)&&!excl.has(n)&&n<=pm)); for(let i=0;i<c.length&&cnt>0&&set.size<k;i++){ set.add(c[i]); cnt--; } };
+    const take=(arr,cnt)=>{ const c=arr.filter(n=>!set.has(n)&&!excl.has(n)&&n<=pm); while(cnt>0&&set.size<k&&c.length){ const j=rngInt(c.length); set.add(c[j]); c[j]=c[c.length-1]; c.pop(); cnt--; } };
     const hn=hotN-[...set].filter(n=>hot.has(n)).length, cn=coldN-[...set].filter(n=>cold.has(n)).length;
     if(hn>0) take([...hot],hn); if(cn>0) take([...cold],cn);
     take(pool,k-set.size);
@@ -1321,13 +1373,54 @@ function randomTicket(){
       const bm=[...p.mb].filter(n=>n<=pb), bx=new Set([...p.xb]);
       if(bm.some(n=>bx.has(n))) return {err:{key:'errMustExcl'}};
       const bpool=[]; for(let n=1;n<=pb;n++) if(!bx.has(n)&&!bm.includes(n)) bpool.push(n);
-      const bs=new Set(bm.slice(0,kb)); const c=shuffle(bpool); for(let i=0;i<c.length&&bs.size<kb;i++) bs.add(c[i]);
+      const bs=new Set(bm.slice(0,kb)); const c=bpool.slice(); while(bs.size<kb&&c.length){ const j=rngInt(c.length); bs.add(c[j]); c[j]=c[c.length-1]; c.pop(); }
       if(bs.size<kb) return {err:{key:'errBonusPool'}};
       bonus=[...bs].sort((x,y)=>x-y);
     }
     return {m:arr,b:bonus};
   }
-  return {err:{key:'errCond'}};
+  return {err:{key:maxTry?'errCondRo':'errCond',n:maxTry}};
+}
+
+/* ---------- random.org (true random numbers). The key lives only in this browser (localStorage), never in the repo. ---------- */
+const RO_KEY='dc.randomorg', RO_TRIES=19, RO_RANGE=999999999;
+const roGet=()=>{ try{ return localStorage.getItem(RO_KEY)||''; }catch(e){ return ''; } };
+function roAskKey(){
+  const cur=roGet(), v=prompt(T('roAsk')+(cur?'\n('+T('roHave')+' …'+cur.slice(-4)+')':''),'');
+  if(v===null) return !!cur;
+  try{ if(v.trim()) localStorage.setItem(RO_KEY,v.trim()); else localStorage.removeItem(RO_KEY); }catch(e){}
+  toast(v.trim()?T('roSaved'):T('roRemoved')); return !!roGet();
+}
+/* one request returns enough integers for every attempt; each attempt uses at most (main + bonus) of them */
+async function roFetch(n,key,fetcher){
+  const res=await (fetcher||fetch)('https://api.random.org/json-rpc/4/invoke',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({jsonrpc:'2.0',method:'generateIntegers',params:{apiKey:key,n,min:0,max:RO_RANGE,replacement:true},id:Date.now()%1e9})});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const j=await res.json();
+  if(j.error) throw new Error((j.error.code!=null?j.error.code+': ':'')+(j.error.message||'error'));
+  const d=j.result&&j.result.random&&j.result.random.data;
+  if(!Array.isArray(d)||d.length!==n) throw new Error('bad response');
+  return {data:d,bitsLeft:j.result.bitsLeft,requestsLeft:j.result.requestsLeft};
+}
+async function randomTicketRo(key,fetcher){
+  const g=G(), n=RO_TRIES*(g.pickMain+g.pickBonus);
+  const r=await roFetch(n,key,fetcher); let i=0;
+  const t=randomTicket(m=>{ if(i>=r.data.length) throw new Error('random.org numbers used up'); return Math.floor(r.data[i++]/(RO_RANGE+1)*m); },RO_TRIES);
+  return {...t,bitsLeft:r.bitsLeft,requestsLeft:r.requestsLeft};
+}
+let roBusy=false;
+async function rndRo(){
+  if(roBusy) return; let key=roGet(); if(!key){ if(!roAskKey()) return; key=roGet(); if(!key) return; }
+  roBusy=true; const btn=$('#btnRndRo'); if(btn){ btn.disabled=true; } const note=$('#roNote'); if(note) note.textContent=T('roWait');
+  try{
+    const r=await randomTicketRo(key); showRndErr(r.err);
+    if(r.err){ if(note) note.textContent=''; return; }
+    const st=P().sets[P().active]; st.m=new Set(r.m); st.b=new Set(r.b); renderPickGrid(); needDraw();
+    const n2=$('#roNote'); if(n2) n2.textContent=T('roDone',{bits:r.bitsLeft??'?',req:r.requestsLeft??'?'});
+  }catch(e){
+    const n2=$('#roNote'); if(n2) n2.textContent='';
+    if(confirm(T('roFail',{e:e.message||e}))){ const r=randomTicket(); showRndErr(r.err); if(!r.err){ const st=P().sets[P().active]; st.m=new Set(r.m); st.b=new Set(r.b); renderPickGrid(); needDraw(); } }
+  }finally{ roBusy=false; const b2=$('#btnRndRo'); if(b2) b2.disabled=false; }
 }
 
 /* saved lines + history check */
@@ -1433,13 +1526,38 @@ function renderDist(){
 }
 function renderPairs(){
   const el=$('#p-pairs'); if(!V){ el.innerHTML=''; return; }
-  const ps=pairsStats();
-  el.innerHTML=`<h3>${T('pairsTitle')}</h3><p class="lbl" style="margin:0 0 10px">${T('pairHint')}</p><div class="pairs">`+
-    ps.map(x=>`<button class="pair" data-a="${x.a}" data-b="${x.b}"><span><span class="ball">${x.a}</span><span class="ball">${x.b}</span></span><b>${T('pairTimes',{n:x.c})}</b></button>`).join('')+'</div>';
+  const rng=S.pairN||250, M=pairMatrix(rng), f=S.pairFocus&&S.pairFocus<=M.max?S.pairFocus:0;
+  const opts=[100,250,300,'all'];
+  const pill=x=>`<button class="pair" data-a="${x.a}" data-b="${x.b}"><span><span class="ball">${x.a}</span><span class="ball">${x.b}</span></span><b>${T('pairTimes',{n:x.c})}</b></button>`;
+  let list;
+  if(f){ const arr=[]; for(let n=1;n<=M.max;n++) if(n!==f&&M.cnt[f][n]) arr.push({a:Math.min(f,n),b:Math.max(f,n),c:M.cnt[f][n]}); list=`<h4>${T('pmWith',{n:f})}</h4><div class="pairs">`+arr.sort((x,y)=>y.c-x.c||x.a+x.b-y.a-y.b).slice(0,10).map(pill).join('')+'</div>'; }
+  else list=`<h4>${T('pmTop')}</h4><div class="pairs">`+pairsStats(rng).slice(0,12).map(pill).join('')+'</div>';
+  let t='<div class="pm-wrap"><table class="pm"><thead><tr><th class="c"></th>';
+  for(let n=1;n<=M.max;n++) t+=`<th data-f="${n}" class="${n===f?'f':''}">${n}</th>`;
+  t+='</tr></thead><tbody>';
+  for(let a=1;a<=M.max;a++){
+    t+=`<tr><th data-f="${a}" class="${a===f?'f':''}">${a}</th>`;
+    for(let b=1;b<=M.max;b++){
+      const c=M.cnt[a][b];
+      if(a===b){ t+=`<td class="d ${a===f?'f':''}" title="${a}: ${c}">${c}</td>`; continue; }
+      const al=M.top?(c/M.top):0, st=c?`background:rgba(var(--accc),${(.1+al*.8).toFixed(2)})`:'';
+      t+=`<td data-a="${Math.min(a,b)}" data-b="${Math.max(a,b)}" class="${a===f||b===f?'f':''}" style="${st}" title="${a} + ${b}: ${c}">${c||''}</td>`;
+    }
+    t+='</tr>';
+  }
+  t+='</tbody></table></div>';
+  el.innerHTML=`<h3>${T('pmTitle')}</h3><p class="lbl" style="margin:0 0 8px">${T('pmHint')}</p>
+  <div class="seg pmseg" id="pmRange"><span class="lbl">${T('pmRange')}</span>${opts.map(o=>`<button data-n="${o}" class="${String(rng)===String(o)?'on':''}">${o==='all'?T('pmAll'):o}</button>`).join('')}</div>
+  <span class="lbl" style="margin-left:8px">${T('pmLast',{n:M.N})}</span>${list}${t}`;
 }
-$('#p-pairs').addEventListener('click',e=>{ const b=e.target.closest('.pair'); if(!b) return; const pk=P(); for(const n of [+b.dataset.a,+b.dataset.b]) pk.sets[pk.active].m.add(n); refreshPick(); needDraw(); toast(T('addedTo',{s:SETS[pk.active]})); });
-$('#p-pairs').addEventListener('pointerover',e=>{ const b=e.target.closest('.pair'); if(b&&e.pointerType==='mouse') setExt([{p:'m',n:+b.dataset.a},{p:'m',n:+b.dataset.b}]); });
-$('#p-pairs').addEventListener('pointerout',e=>{ if(e.target.closest('.pair')) setExt([]); });
+function pmAdd(a,b){ const pk=P(); for(const n of [a,b]) pk.sets[pk.active].m.add(n); refreshPick(); needDraw(); toast(T('addedTo',{s:SETS[pk.active]})); }
+$('#p-pairs').addEventListener('click',e=>{
+  const r=e.target.closest('#pmRange button'); if(r){ S.pairN=r.dataset.n==='all'?'all':+r.dataset.n; saveSettings(); renderPairs(); return; }
+  const h=e.target.closest('[data-f]'); if(h){ const n=+h.dataset.f; S.pairFocus=S.pairFocus===n?0:n; renderPairs(); return; }
+  const c=e.target.closest('[data-a][data-b]'); if(c) pmAdd(+c.dataset.a,+c.dataset.b);
+});
+$('#p-pairs').addEventListener('pointerover',e=>{ const b=e.target.closest('[data-a][data-b]'); if(b&&e.pointerType==='mouse') setExt([{p:'m',n:+b.dataset.a},{p:'m',n:+b.dataset.b}]); });
+$('#p-pairs').addEventListener('pointerout',e=>{ if(e.target.closest('[data-a][data-b]')) setExt([]); });
 
 function renderPanels(){
   if(S.tab==='pick') renderPicker(); else if(S.tab==='nums') renderNums(); else if(S.tab==='dist') renderDist(); else renderPairs();
@@ -1453,8 +1571,9 @@ function renderAll(){
    ===================================================================== */
 (async function init(){
   const st=lsGet('dc.settings',null);
-  if(st){ for(const k of ['lang','game','period','cell','incBonus','tab','heat']) if(st[k]!==undefined) S[k]=st[k]; if(st.rnd) Object.assign(S.rnd,st.rnd); }
+  if(st){ for(const k of ['lang','game','period','cell','incBonus','tab','heat','theme','pairN']) if(st[k]!==undefined) S[k]=st[k]; if(st.rnd) Object.assign(S.rnd,st.rnd); }
   if(!GAMES[S.game]) S.game='lotto';
+  applyTheme();
   { const q=new URLSearchParams(location.search).get('game'); S.autoGame=GAMES[q]?q:autoGame(); if(!GAMES[q]) S.urlGame=false; else S.urlGame=true; }
   S.tickets=lsGet('dc.tickets',{});
   S.persisted=await DB.open();
@@ -1463,7 +1582,7 @@ function renderAll(){
   if(S.data[S.autoGame]) S.game=S.autoGame;
   if(!S.data[S.game]){ const first=ORDER.find(id=>S.data[id]); if(first) S.game=first; }
   renderAll(true);
-  window.__app={autoGame,defaultDate,addProblems,A,DAYS,S,get V(){return V;},get BL(){return BL;},get L(){return L;},importFiles,GAMES,randomTicket,metrics,pairsStats,togglePick,updateFromRemote,mergeRows};
+  window.__app={randomTicketRo,roFetch,applyTheme,pairMatrix,autoGame,defaultDate,addProblems,A,DAYS,S,get V(){return V;},get BL(){return BL;},get L(){return L;},importFiles,GAMES,randomTicket,metrics,pairsStats,togglePick,updateFromRemote,mergeRows};
   // first visit on the published site: load the online data automatically
   if(!isLocalFile()&&!Object.keys(S.data).length) { S.firstLoad=true; updateFromRemote(true); }
 })();
