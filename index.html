@@ -199,6 +199,14 @@ tr:hover td{background:var(--hl)}
   max-width:92vw;display:none;font-size:13.5px;white-space:pre-line;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 
 /* add-draw dialog */
+.pmtip{margin:10px 0 0;min-height:30px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+table.pm{--ch:217,140,106}
+:root[data-theme="dark"] table.pm{--ch:242,191,160}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) table.pm{--ch:242,191,160}}
+table.pm td.x{box-shadow:inset 0 0 0 100px rgba(var(--ch),.2)}
+table.pm td.xx{box-shadow:inset 0 0 0 2px var(--s0),inset 0 0 0 100px rgba(var(--ch),.35);color:var(--fg);font-weight:800}
+table.pm th.x{background:color-mix(in srgb,rgb(var(--ch)) 40%,var(--head));color:var(--fg)}
+
 .pm-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px;margin-top:10px;-webkit-overflow-scrolling:touch}
 table.pm{border-collapse:separate;border-spacing:0;font-size:11px;font-variant-numeric:tabular-nums}
 table.pm th,table.pm td{width:27px;min-width:27px;height:25px;text-align:center;padding:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer}
@@ -349,7 +357,7 @@ const I18N = {
   addBtn:'新增(Admin)', addTitle:'手動新增一期開獎', addGame:'遊戲', addDate:'開獎日期', addDraw:'期數（可留空）', addMain:'主號', addBonus:'特別號', addSel:'已選', addForce:'覆蓋已有同日資料（只用於更正）', addSubmit:'提交到 GitHub', addCancel:'取消', addHint:'撳「提交」後會開 GitHub 嘅新 Issue 頁（內容已填好），再撳「Submit new issue」。約 1–2 分鐘後完成，之後撳「更新資料」就見到。只有 repo 擁有者提交先會被接受。', noRepo:'未能知道 GitHub repo。請先設定網站網址（https://用戶名.github.io/repo名/）',
   addRecent:'最近三期（對照用）', addWarnDay:'星期{d}通常冇攪珠。如果係特別攪珠日，請剔選下面「特別攪珠日」。', addSpecial:'特別攪珠日', addWarnDup:'呢組號碼同 {d} 嗰期一模一樣，好可能係重複輸入。', addWarnClash:'{d} 已經有唔同號碼嘅記錄，提交會覆蓋佢。', addWarnSeq:'期數 {a} 唔係上一期嘅下一期（應該係 {b}）。', addWarnUsed:'期數 {a} 已經被 {d} 使用。', addConfirm:'我已核對清楚，仍然提交', addDelTitle:'刪除一期（輸入錯誤）', addDelSubmit:'提交刪除', addDelAsk:'確定要提交刪除 {d} 呢一期？', todayTip:'今日推介',
   rndRo:'用 random.org 選一注（填入選號）', roKey:'random.org key', roAsk:'請輸入 random.org API key（只儲存喺呢部裝置嘅瀏覽器，唔會上傳）。留空再按確定 = 刪除已存 key。', roHave:'已儲存 key，尾四位', roSaved:'已儲存 random.org key', roRemoved:'已刪除 random.org key', roWait:'向 random.org 攞緊隨機數…', roDone:'來源：random.org　今日尚餘 {bits} bits／{req} 次請求', roFail:'random.org 失敗：{e}\n\n改用瀏覽器隨機選一注？', errCondRo:'試咗 {n} 次都冇組合符合條件，放寬啲再試',
-  themeauto:'自動', themelight:'淺色', themedark:'深色', pmTitle:'號碼配搭（兩個號碼喺同一期一齊開出嘅次數，主號）', pmHint:'撳格仔將兩個號碼加入選號；撳號碼可睇佢最常配搭嘅號碼', pmRange:'範圍', pmLast:'最近 {n} 期', pmTop:'最常配搭', pmWith:'同 {n} 最常一齊開出', pmAll:'全部',
+  themeauto:'自動', themelight:'淺色', themedark:'深色', pmTitle:'號碼配搭（兩個號碼喺同一期一齊開出嘅次數，主號）', pmHint:'撳格仔將兩個號碼加入選號；撳號碼可睇佢最常配搭嘅號碼', pmRange:'範圍', pmLast:'最近 {n} 期', pmTop:'最常配搭', pmWith:'同 {n} 最常一齊開出', pmTipIdle:'將游標移到格仔上睇十字線（手機：撳格仔）', pmTipPair:'{a} + {b}：一齊開出 {c} 次', pmTipSelf:'{a}：共開出 {c} 次', pmAddBtn:'加入 {s} 組', pmAll:'全部',
   lastDraw:'最新一期', siteAt:'網站資料更新於', importedAt:'資料匯入於', noRemote:'未設定網站網址，未能讀取網上資料',
   imported:'已匯入 {g}：{n} 期（{a} 至 {b}）', unknown:'認唔出 {f} 係邊款遊戲，已略過', noRows:'{f} 入面冇有效資料', storeFail:'呢個瀏覽器唔支援儲存，今次資料只會留喺記憶體',
   notice:'提示：每期開獎都係獨立隨機事件，分佈圖、冷熱號同統計都唔可以預測下一期結果，只係方便睇歷史同揀號。',
@@ -388,7 +396,7 @@ const I18N = {
   addBtn:'Add (Admin)', addTitle:'Add one draw by hand', addGame:'Game', addDate:'Draw date', addDraw:'Draw no. (optional)', addMain:'Main', addBonus:'Bonus', addSel:'Selected', addForce:'Overwrite an existing draw on that date (corrections only)', addSubmit:'Submit to GitHub', addCancel:'Cancel', addHint:'This opens a pre-filled GitHub issue; press "Submit new issue". It is processed in 1–2 minutes, then press "Update data". Only the repo owner\'s submissions are accepted.', noRepo:'Cannot tell the GitHub repo. Set the site address first (https://user.github.io/repo/)',
   addRecent:'Last three draws (to compare)', addWarnDay:'{d} is not a regular draw day. If this really was a special draw, tick "Special draw day" below.', addSpecial:'Special draw day', addWarnDup:'These exact numbers were drawn on {d}, so this is probably a duplicate entry.', addWarnClash:'{d} already has different numbers; submitting will overwrite them.', addWarnSeq:'Draw no. {a} does not follow the previous draw (expected {b}).', addWarnUsed:'Draw no. {a} is already used by {d}.', addConfirm:'I have checked, submit anyway', addDelTitle:'Delete a draw (entered by mistake)', addDelSubmit:'Submit deletion', addDelAsk:'Submit deletion of the draw on {d}?', todayTip:'Suggested today',
   rndRo:'Quick pick one with random.org (fill picker)', roKey:'random.org key', roAsk:'Enter your random.org API key (stored only in this browser, never uploaded). Leave empty and press OK to remove the saved key.', roHave:'key saved, last 4', roSaved:'random.org key saved', roRemoved:'random.org key removed', roWait:'Getting random numbers from random.org…', roDone:'Source: random.org   left today: {bits} bits / {req} requests', roFail:'random.org failed: {e}\n\nUse the browser random instead?', errCondRo:'No combination met the conditions in {n} tries. Loosen them and retry.',
-  themeauto:'Auto', themelight:'Light', themedark:'Dark', pmTitle:'Pair Match: how often two numbers are drawn in the same draw (main numbers)', pmHint:'Tap a cell to add both numbers to your picks; tap a number to see its most frequent partners', pmRange:'Range', pmLast:'Last {n} draws', pmTop:'Top pairs', pmWith:'Most often drawn with {n}', pmAll:'All',
+  themeauto:'Auto', themelight:'Light', themedark:'Dark', pmTitle:'Pair Match: how often two numbers are drawn in the same draw (main numbers)', pmHint:'Tap a cell to add both numbers to your picks; tap a number to see its most frequent partners', pmRange:'Range', pmLast:'Last {n} draws', pmTop:'Top pairs', pmWith:'Most often drawn with {n}', pmTipIdle:'Hover a cell to see the cross-hair (phone: tap a cell)', pmTipPair:'{a} + {b}: drawn together {c}×', pmTipSelf:'{a}: drawn {c}× in total', pmAddBtn:'Add to {s}', pmAll:'All',
   lastDraw:'Latest draw', siteAt:'site data updated', importedAt:'data imported', noRemote:'No site address set, cannot read online data',
   imported:'Imported {g}: {n} draws ({a} to {b})', unknown:'Could not tell which game {f} is, skipped', noRows:'No valid rows in {f}', storeFail:'This browser cannot store data; it will only be kept in memory this time',
   notice:'Note: every draw is an independent random event. Charts, hot/cold numbers and stats cannot predict the next draw; they only help you browse history and pick.',
@@ -1524,6 +1532,20 @@ function renderDist(){
      <div class="card"><h3>${T('repDist')}</h3>${hbars(M.rep,i=>i,repKeys,repTot)}</div>
      <div class="card"><h3>${T('consecDist')}</h3>${hbars(M.cons,i=>i,consKeys,N)}</div></div>`;
 }
+let PM=null, pmPT='mouse';
+function pmCross(a,b){
+  const w=$('#p-pairs .pm'); if(!w) return;
+  w.querySelectorAll('.x,.xx').forEach(e=>e.classList.remove('x','xx'));
+  if(a) w.querySelectorAll('.r'+a).forEach(e=>e.classList.add('x'));
+  if(b) w.querySelectorAll('.c'+b).forEach(e=>e.classList.add('x'));
+  if(a&&b){ const c=w.querySelector('td.r'+a+'.c'+b); if(c) c.classList.add('xx'); }
+}
+function pmTip(a,b,touch){
+  const el=$('#pmTip'); if(!el||!PM) return;
+  if(!a||!b){ el.textContent=T('pmTipIdle'); return; }
+  const c=PM.cnt[a][b];
+  el.innerHTML=esc(a===b?T('pmTipSelf',{a,c}):T('pmTipPair',{a,b,c}))+(touch&&a!==b?` <button class="btn small" id="pmAdd" data-pa="${Math.min(a,b)}" data-pb="${Math.max(a,b)}">${esc(T('pmAddBtn',{s:SETS[P().active]}))}</button>`:'');
+}
 function renderPairs(){
   const el=$('#p-pairs'); if(!V){ el.innerHTML=''; return; }
   const rng=S.pairN||250, M=pairMatrix(rng), f=S.pairFocus&&S.pairFocus<=M.max?S.pairFocus:0;
@@ -1533,31 +1555,46 @@ function renderPairs(){
   if(f){ const arr=[]; for(let n=1;n<=M.max;n++) if(n!==f&&M.cnt[f][n]) arr.push({a:Math.min(f,n),b:Math.max(f,n),c:M.cnt[f][n]}); list=`<h4>${T('pmWith',{n:f})}</h4><div class="pairs">`+arr.sort((x,y)=>y.c-x.c||x.a+x.b-y.a-y.b).slice(0,10).map(pill).join('')+'</div>'; }
   else list=`<h4>${T('pmTop')}</h4><div class="pairs">`+pairsStats(rng).slice(0,12).map(pill).join('')+'</div>';
   let t='<div class="pm-wrap"><table class="pm"><thead><tr><th class="c"></th>';
-  for(let n=1;n<=M.max;n++) t+=`<th data-f="${n}" class="${n===f?'f':''}">${n}</th>`;
+  for(let n=1;n<=M.max;n++) t+=`<th data-f="${n}" class="c${n} ${n===f?'f':''}">${n}</th>`;
   t+='</tr></thead><tbody>';
   for(let a=1;a<=M.max;a++){
-    t+=`<tr><th data-f="${a}" class="${a===f?'f':''}">${a}</th>`;
+    t+=`<tr><th data-f="${a}" class="r${a} ${a===f?'f':''}">${a}</th>`;
     for(let b=1;b<=M.max;b++){
       const c=M.cnt[a][b];
-      if(a===b){ t+=`<td class="d ${a===f?'f':''}" title="${a}: ${c}">${c}</td>`; continue; }
+      if(a===b){ t+=`<td data-x="${a},${b}" class="d r${a} c${b} ${a===f?'f':''}">${c}</td>`; continue; }
       const al=M.top?(c/M.top):0, st=c?`background:rgba(var(--accc),${(.1+al*.8).toFixed(2)})`:'';
-      t+=`<td data-a="${Math.min(a,b)}" data-b="${Math.max(a,b)}" class="${a===f||b===f?'f':''}" style="${st}" title="${a} + ${b}: ${c}">${c||''}</td>`;
+      t+=`<td data-x="${a},${b}" data-a="${Math.min(a,b)}" data-b="${Math.max(a,b)}" class="r${a} c${b} ${a===f||b===f?'f':''}" style="${st}">${c||''}</td>`;
     }
     t+='</tr>';
   }
   t+='</tbody></table></div>';
   el.innerHTML=`<h3>${T('pmTitle')}</h3><p class="lbl" style="margin:0 0 8px">${T('pmHint')}</p>
   <div class="seg pmseg" id="pmRange"><span class="lbl">${T('pmRange')}</span>${opts.map(o=>`<button data-n="${o}" class="${String(rng)===String(o)?'on':''}">${o==='all'?T('pmAll'):o}</button>`).join('')}</div>
-  <span class="lbl" style="margin-left:8px">${T('pmLast',{n:M.N})}</span>${list}${t}`;
+  <span class="lbl" style="margin-left:8px">${T('pmLast',{n:M.N})}</span>${list}<div class="pmtip" id="pmTip">${T('pmTipIdle')}</div>${t}`;
+  PM=M;
 }
 function pmAdd(a,b){ const pk=P(); for(const n of [a,b]) pk.sets[pk.active].m.add(n); refreshPick(); needDraw(); toast(T('addedTo',{s:SETS[pk.active]})); }
+$('#p-pairs').addEventListener('pointerdown',e=>{ pmPT=e.pointerType||'mouse'; });
 $('#p-pairs').addEventListener('click',e=>{
   const r=e.target.closest('#pmRange button'); if(r){ S.pairN=r.dataset.n==='all'?'all':+r.dataset.n; saveSettings(); renderPairs(); return; }
-  const h=e.target.closest('[data-f]'); if(h){ const n=+h.dataset.f; S.pairFocus=S.pairFocus===n?0:n; renderPairs(); return; }
-  const c=e.target.closest('[data-a][data-b]'); if(c) pmAdd(+c.dataset.a,+c.dataset.b);
+  const ad=e.target.closest('#pmAdd'); if(ad){ pmAdd(+ad.dataset.pa,+ad.dataset.pb); return; }
+  const h=e.target.closest('th[data-f]'); if(h){ const n=+h.dataset.f; S.pairFocus=S.pairFocus===n?0:n; renderPairs(); return; }
+  const c=e.target.closest('td[data-x]'); if(!c) return;
+  const [x,y]=c.dataset.x.split(',').map(Number);
+  if(pmPT!=='mouse'){ pmCross(x,y); pmTip(x,y,true); return; }      // touch/pen: first tap shows the cross-hair and an Add button
+  if(c.dataset.a) pmAdd(+c.dataset.a,+c.dataset.b);
 });
-$('#p-pairs').addEventListener('pointerover',e=>{ const b=e.target.closest('[data-a][data-b]'); if(b&&e.pointerType==='mouse') setExt([{p:'m',n:+b.dataset.a},{p:'m',n:+b.dataset.b}]); });
-$('#p-pairs').addEventListener('pointerout',e=>{ if(e.target.closest('[data-a][data-b]')) setExt([]); });
+$('#p-pairs').addEventListener('pointerover',e=>{
+  if(e.pointerType!=='mouse') return;
+  const c=e.target.closest('td[data-x]'), h=e.target.closest('th[data-f]');
+  if(c){ const [x,y]=c.dataset.x.split(',').map(Number); pmCross(x,y); pmTip(x,y,false); if(c.dataset.a) setExt([{p:'m',n:+c.dataset.a},{p:'m',n:+c.dataset.b}]); }
+  else if(h){ const n=+h.dataset.f, row=h.classList.contains('r'+n); pmCross(row?n:0,row?0:n); pmTip(0,0); setExt([{p:'m',n}]); }
+});
+$('#p-pairs').addEventListener('pointerout',e=>{
+  if(e.pointerType!=='mouse') return;
+  if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.pm')) return;
+  if(e.target.closest('.pm')){ pmCross(0,0); pmTip(0,0); setExt([]); }
+});
 
 function renderPanels(){
   if(S.tab==='pick') renderPicker(); else if(S.tab==='nums') renderNums(); else if(S.tab==='dist') renderDist(); else renderPairs();
